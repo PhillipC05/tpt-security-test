@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  tpt-api:
+    build: .
+    image: tpt-security/tpt:latest
+    container_name: tpt-api
+    ports:
+      - "4242:4242"
+    volumes:
+      - tpt-data:/data
+      - ./mappings:/app/mappings:ro
+      - ./templates:/app/templates:ro
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GROK_API_KEY=${GROK_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4242/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  tpt-data:
+    driver: local

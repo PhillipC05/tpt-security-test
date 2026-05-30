@@ -1,0 +1,59 @@
+id: a.8.25-ssdlc
+
+info:
+  name: Debug Endpoints and Stack Traces Exposed
+  author: tpt-security
+  severity: medium
+  description: Detects active debug/profiling endpoints and verbose stack trace responses that indicate insecure development practices making it into production (SSDLC gap).
+  tags: debug,stacktrace,ssdlc,a.8.25
+  compliance:
+    - ISO27001: A.8.25
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/debug/pprof/"
+      - "{{BaseURL}}/debug/vars"
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.env.local"
+      - "{{BaseURL}}/.env.production"
+      - "{{BaseURL}}/actuator"
+      - "{{BaseURL}}/actuator/env"
+      - "{{BaseURL}}/actuator/health"
+      - "{{BaseURL}}/actuator/mappings"
+      - "{{BaseURL}}/actuator/beans"
+      - "{{BaseURL}}/__debug_toolbar__"
+      - "{{BaseURL}}/server-status"
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "goroutine"
+          - "pprof"
+        condition: or
+        name: go-pprof
+
+      - type: word
+        part: body
+        words:
+          - "spring.datasource"
+          - "DB_PASSWORD"
+          - "DATABASE_URL"
+        condition: or
+        name: env-secrets-exposed
+
+      - type: status
+        status:
+          - 200
+        name: debug-endpoint-open
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/nonexistent-path-tpt-probe"
+    matchers:
+      - type: regex
+        part: body
+        regex:
+          - "(?i)(exception|traceback|stack trace|at [a-zA-Z0-9.]+\\()"
+        name: verbose-error-stacktrace

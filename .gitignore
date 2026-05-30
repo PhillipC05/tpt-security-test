@@ -1,0 +1,45 @@
+# Binaries
+tpt
+tpt.exe
+*.exe
+*.out
+dist/
+
+# Build artifacts
+/bin/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Reports output
+reports/
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Go
+vendor/
+go.sum.bak
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test output
+*.test
+*.prof
+coverage.out
+coverage.html
+
+# Docker
+docker-compose.override.yml

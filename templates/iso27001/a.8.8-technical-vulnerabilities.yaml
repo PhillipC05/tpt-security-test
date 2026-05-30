@@ -1,0 +1,62 @@
+id: iso27001-a.8.8-technical-vulnerabilities
+
+info:
+  name: ISO 27001 A.8.8 - Management of Technical Vulnerabilities
+  author: tpt-security
+  severity: high
+  description: |
+    Checks for common technical vulnerabilities and unpatched software indicators
+    relevant to ISO 27001:2022 Annex A control A.8.8. Covers exposed debug
+    endpoints, backup files, and software version disclosure.
+  tags: iso27001,a.8.8,vulnerability-management,patching
+  metadata:
+    iso27001-control: A.8.8
+    iso27001-control-name: Management of technical vulnerabilities
+    framework: iso27001
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/backup"
+      - "{{BaseURL}}/backup.zip"
+      - "{{BaseURL}}/backup.tar.gz"
+      - "{{BaseURL}}/backup.sql"
+      - "{{BaseURL}}/db.sql"
+      - "{{BaseURL}}/dump.sql"
+      - "{{BaseURL}}/site.sql"
+      - "{{BaseURL}}/debug"
+      - "{{BaseURL}}/test"
+      - "{{BaseURL}}/phpinfo.php"
+      - "{{BaseURL}}/info.php"
+      - "{{BaseURL}}/wp-config.php.bak"
+      - "{{BaseURL}}/web.config.bak"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "phpinfo()"
+          - "PHP Version"
+          - "System"
+          - "Build Date"
+        condition: and
+        name: phpinfo-exposed
+
+      - type: word
+        part: body
+        words:
+          - "CREATE TABLE"
+          - "INSERT INTO"
+          - "DROP TABLE"
+        name: sql-backup-exposed
+
+      - type: status
+        status:
+          - 200
+        part: header
+        words:
+          - "application/zip"
+          - "application/x-tar"
+          - "application/gzip"
+        name: backup-archive-exposed

@@ -1,0 +1,41 @@
+id: cc6.3-broken-auth
+
+info:
+  name: Broken Authentication Indicators
+  author: tpt-security
+  severity: high
+  description: Detects signs of weak authentication — exposed JWT debug endpoints, session fixation vectors, and missing Secure/HttpOnly cookie flags.
+  tags: auth,jwt,session,cookie,cc6.3
+  compliance:
+    - SOC2: CC6.3
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/auth/debug"
+      - "{{BaseURL}}/auth/debug"
+      - "{{BaseURL}}/.well-known/jwks.json"
+    matchers-condition: or
+    matchers:
+      - type: word
+        words:
+          - '"alg":"none"'
+          - '"alg": "none"'
+        name: jwt-none-alg
+
+      - type: word
+        words:
+          - "jwks_uri"
+          - "id_token"
+        part: body
+        name: oidc-debug-exposed
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers:
+      - type: regex
+        part: header
+        regex:
+          - "Set-Cookie:.*(?i)(session|auth|token)[^;]*(?!.*HttpOnly)(?!.*Secure)"
+        name: insecure-session-cookie

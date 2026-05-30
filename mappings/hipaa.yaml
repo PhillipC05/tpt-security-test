@@ -1,0 +1,211 @@
+# HIPAA Security Rule — control mapping rules
+# Maps finding category + severity to HIPAA Security Rule sections (45 CFR Part 164).
+# Administrative Safeguards: §164.308 | Technical Safeguards: §164.312
+# This file is MIT licensed and community-maintainable.
+
+- category: network
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(e)(1)"
+      name: Transmission Security
+      relevance: direct
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: direct
+    - id: "§164.312(b)"
+      name: Audit Controls
+      relevance: supporting
+
+- category: network
+  severity: [medium]
+  controls:
+    - id: "§164.312(e)(1)"
+      name: Transmission Security
+      relevance: supporting
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+
+- category: web
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: direct
+    - id: "§164.312(b)"
+      name: Audit Controls
+      relevance: direct
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+
+- category: web
+  severity: [medium]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: supporting
+    - id: "§164.312(b)"
+      name: Audit Controls
+      relevance: supporting
+
+- category: api
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: direct
+    - id: "§164.312(a)(2)(i)"
+      name: Unique User Identification
+      relevance: direct
+    - id: "§164.312(b)"
+      name: Audit Controls
+      relevance: direct
+
+- category: api
+  severity: [medium, low]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: supporting
+    - id: "§164.312(b)"
+      name: Audit Controls
+      relevance: supporting
+
+- category: config
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(a)(2)(iv)"
+      name: Automatic Logoff
+      relevance: direct
+    - id: "§164.308(a)(5)"
+      name: Security Awareness and Training
+      relevance: supporting
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: direct
+
+- category: config
+  severity: [medium]
+  controls:
+    - id: "§164.308(a)(5)"
+      name: Security Awareness and Training
+      relevance: supporting
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+
+- category: crypto
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(e)(2)(ii)"
+      name: Encryption and Decryption
+      relevance: direct
+    - id: "§164.312(e)(1)"
+      name: Transmission Security
+      relevance: direct
+    - id: "§164.312(a)(2)(iv)"
+      name: Automatic Logoff
+      relevance: supporting
+
+- category: crypto
+  severity: [medium, low]
+  controls:
+    - id: "§164.312(e)(2)(ii)"
+      name: Encryption and Decryption
+      relevance: supporting
+    - id: "§164.312(e)(1)"
+      name: Transmission Security
+      relevance: supporting
+
+- category: email
+  severity: [critical, high, medium, low]
+  controls:
+    - id: "§164.312(e)(1)"
+      name: Transmission Security
+      relevance: direct
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+
+- category: secrets
+  severity: [critical, high, medium, low]
+  controls:
+    - id: "§164.312(a)(2)(i)"
+      name: Unique User Identification
+      relevance: direct
+    - id: "§164.312(d)"
+      name: Person or Entity Authentication
+      relevance: direct
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: supporting
+
+- category: dependency
+  severity: [critical, high]
+  controls:
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: direct
+    - id: "§164.308(a)(8)"
+      name: Evaluation
+      relevance: direct
+
+- category: dependency
+  severity: [medium, low]
+  controls:
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+    - id: "§164.308(a)(8)"
+      name: Evaluation
+      relevance: supporting
+
+- category: infrastructure
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: direct
+    - id: "§164.310(d)(1)"
+      name: Device and Media Controls
+      relevance: supporting
+    - id: "§164.312(e)(1)"
+      name: Transmission Security
+      relevance: supporting
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: direct
+
+- category: infrastructure
+  severity: [medium]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: supporting
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+
+- category: kubernetes
+  severity: [critical, high]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: direct
+    - id: "§164.308(a)(3)"
+      name: Workforce Security
+      relevance: direct
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting
+
+- category: kubernetes
+  severity: [medium]
+  controls:
+    - id: "§164.312(a)(1)"
+      name: Access Control
+      relevance: supporting
+    - id: "§164.308(a)(1)"
+      name: Risk Analysis and Risk Management
+      relevance: supporting

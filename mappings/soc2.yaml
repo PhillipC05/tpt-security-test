@@ -1,0 +1,276 @@
+# SOC 2 Trust Services Criteria — control mapping rules
+# Each entry maps a finding category + severity combination to one or more SOC 2 controls.
+# This file is MIT licensed and community-maintainable.
+
+- category: network
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: direct
+
+- category: network
+  severity: [medium]
+  controls:
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+
+- category: network
+  severity: [low, info]
+  controls:
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+
+- category: web
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC6.7
+      name: Transmission of data restricted to authorised users
+      relevance: supporting
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: direct
+
+- category: web
+  severity: [medium]
+  controls:
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: supporting
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+
+- category: api
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.3
+      name: Role-based access and authorisation
+      relevance: direct
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC9.2
+      name: Assessment of vendor and third-party risks
+      relevance: supporting
+
+- category: api
+  severity: [medium, low]
+  controls:
+    - id: CC6.3
+      name: Role-based access and authorisation
+      relevance: supporting
+    - id: CC9.2
+      name: Assessment of vendor and third-party risks
+      relevance: supporting
+
+- category: config
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.2
+      name: New user and access credential management
+      relevance: supporting
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: direct
+    - id: CC8.1
+      name: Change management controls
+      relevance: supporting
+
+- category: config
+  severity: [medium]
+  controls:
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: supporting
+    - id: CC8.1
+      name: Change management controls
+      relevance: supporting
+
+- category: crypto
+  severity: [critical, high]
+  controls:
+    - id: CC6.7
+      name: Transmission of data restricted to authorised users
+      relevance: direct
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: supporting
+
+- category: crypto
+  severity: [medium, low]
+  controls:
+    - id: CC6.7
+      name: Transmission of data restricted to authorised users
+      relevance: supporting
+
+- category: infrastructure
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: direct
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: supporting
+
+- category: infrastructure
+  severity: [medium]
+  controls:
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: supporting
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+
+- category: infrastructure
+  severity: [low, info]
+  controls:
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+
+- category: kubernetes
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: direct
+
+- category: kubernetes
+  severity: [medium]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: supporting
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+
+- category: email
+  severity: [critical, high]
+  controls:
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: direct
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: supporting
+
+- category: email
+  severity: [medium, low]
+  controls:
+    - id: CC6.6
+      name: Security measures against threats outside system boundaries
+      relevance: supporting
+
+- category: secrets
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.2
+      name: New user and access credential management
+      relevance: direct
+    - id: CC6.3
+      name: Role-based access and authorisation
+      relevance: supporting
+
+- category: secrets
+  severity: [medium, low]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: supporting
+    - id: CC6.2
+      name: New user and access credential management
+      relevance: supporting
+
+- category: dependency
+  severity: [critical, high]
+  controls:
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: direct
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: direct
+    - id: CC8.1
+      name: Change management controls
+      relevance: supporting
+
+- category: dependency
+  severity: [medium, low]
+  controls:
+    - id: CC7.1
+      name: Detection and monitoring of vulnerabilities and threats
+      relevance: supporting
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: supporting
+
+- category: ai_governance
+  severity: [critical, high]
+  controls:
+    - id: CC6.1
+      name: Logical and physical access controls
+      relevance: direct
+    - id: CC6.2
+      name: New user and access credential management
+      relevance: direct
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: direct
+    - id: CC9.2
+      name: Assessment of vendor and third-party risks
+      relevance: direct
+
+- category: ai_governance
+  severity: [medium, low]
+  controls:
+    - id: CC6.3
+      name: Role-based access and authorisation
+      relevance: direct
+    - id: CC7.2
+      name: Monitoring of system components
+      relevance: supporting
+    - id: CC9.2
+      name: Assessment of vendor and third-party risks
+      relevance: supporting

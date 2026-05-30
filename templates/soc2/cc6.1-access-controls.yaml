@@ -1,0 +1,70 @@
+id: soc2-cc6.1-access-controls
+
+info:
+  name: SOC 2 CC6.1 - Logical Access Controls
+  author: tpt-security
+  severity: high
+  description: |
+    Checks for missing or weak logical access controls that are required to satisfy
+    SOC 2 Trust Services Criteria CC6.1. Detects exposed admin panels, default
+    credentials indicators, and missing authentication on sensitive endpoints.
+  tags: soc2,cc6.1,access-control,auth
+  metadata:
+    soc2-control: CC6.1
+    soc2-control-name: Logical and physical access controls
+    framework: soc2
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/admin"
+      - "{{BaseURL}}/admin/"
+      - "{{BaseURL}}/administrator"
+      - "{{BaseURL}}/wp-admin"
+      - "{{BaseURL}}/wp-admin/admin.php"
+      - "{{BaseURL}}/phpmyadmin"
+      - "{{BaseURL}}/phpmyadmin/"
+      - "{{BaseURL}}/cpanel"
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.env.local"
+      - "{{BaseURL}}/.env.production"
+      - "{{BaseURL}}/config"
+      - "{{BaseURL}}/config.json"
+      - "{{BaseURL}}/dashboard"
+      - "{{BaseURL}}/management"
+
+    matchers-condition: or
+    matchers:
+      - type: status
+        status:
+          - 200
+        condition: and
+        part: header
+        words:
+          - "text/html"
+        name: exposed-admin-panel
+
+      - type: word
+        words:
+          - "phpMyAdmin"
+          - "phpmyadmin"
+          - "db_name="
+        part: body
+        name: exposed-phpmyadmin
+
+      - type: word
+        words:
+          - "DB_PASSWORD"
+          - "DB_USERNAME"
+          - "SECRET_KEY"
+          - "AWS_ACCESS_KEY"
+          - "API_KEY"
+        part: body
+        name: exposed-env-file
+
+    extractors:
+      - type: regex
+        name: admin-path
+        part: request
+        regex:
+          - "(admin|phpmyadmin|cpanel|dashboard|management)"

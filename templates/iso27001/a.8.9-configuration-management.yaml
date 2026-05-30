@@ -1,0 +1,59 @@
+id: iso27001-a.8.9-configuration-management
+
+info:
+  name: ISO 27001 A.8.9 - Configuration Management
+  author: tpt-security
+  severity: medium
+  description: |
+    Checks for configuration management weaknesses relevant to ISO 27001:2022
+    Annex A control A.8.9. Detects exposed configuration files, default
+    installations, and insecure default settings.
+  tags: iso27001,a.8.9,configuration,hardening
+  metadata:
+    iso27001-control: A.8.9
+    iso27001-control-name: Configuration management
+    framework: iso27001
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/robots.txt"
+      - "{{BaseURL}}/sitemap.xml"
+      - "{{BaseURL}}/.well-known/security.txt"
+      - "{{BaseURL}}/crossdomain.xml"
+      - "{{BaseURL}}/clientaccesspolicy.xml"
+      - "{{BaseURL}}/web.config"
+      - "{{BaseURL}}/app.config"
+      - "{{BaseURL}}/application.yml"
+      - "{{BaseURL}}/application.properties"
+      - "{{BaseURL}}/docker-compose.yml"
+      - "{{BaseURL}}/Dockerfile"
+      - "{{BaseURL}}/.dockerignore"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "allow-access-from"
+          - "domain=\"*\""
+        name: permissive-crossdomain
+
+      - type: word
+        part: body
+        words:
+          - "spring.datasource.password"
+          - "db.password"
+          - "database.password"
+        name: config-with-credentials
+
+      - type: status
+        status:
+          - 200
+        part: body
+        words:
+          - "FROM "
+          - "RUN "
+          - "ENV "
+        condition: and
+        name: dockerfile-exposed

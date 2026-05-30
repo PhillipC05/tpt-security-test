@@ -1,0 +1,138 @@
+{{define "content"}}
+
+<!-- Breadcrumb -->
+<div class="text-sm breadcrumbs mb-6 opacity-60">
+  <ul>
+    <li><a href="/">Dashboard</a></li>
+    <li class="font-mono">{{.Job.Target}}</li>
+  </ul>
+</div>
+
+<!-- Job header -->
+<div class="card bg-base-200 border border-base-300 shadow mb-6">
+  <div class="card-body py-4 px-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold font-mono">{{.Job.Target}}</h1>
+        <div class="flex flex-wrap gap-1 mt-1">
+          {{range .Frameworks}}
+          <span class="badge badge-sm {{frameworkBadge .}}">{{upper .}}</span>
+          {{end}}
+        </div>
+      </div>
+      <div class="flex gap-6 text-sm">
+        <div class="text-center">
+          <div class="opacity-50 text-xs mb-1">Status</div>
+          {{if eq (printf "%s" .Job.Status) "complete"}}
+            <span class="badge badge-success">complete</span>
+          {{else if eq (printf "%s" .Job.Status) "failed"}}
+            <span class="badge badge-error">failed</span>
+          {{else}}
+            <span class="badge badge-warning">{{.Job.Status}}</span>
+          {{end}}
+        </div>
+        <div class="text-center">
+          <div class="opacity-50 text-xs mb-1">Started</div>
+          <div class="font-mono text-xs">{{fmtTime .Job.StartedAt}}</div>
+        </div>
+        {{if .Job.CompletedAt}}
+        <div class="text-center">
+          <div class="opacity-50 text-xs mb-1">Completed</div>
+          <div class="font-mono text-xs">{{fmtTime .Job.CompletedAt}}</div>
+        </div>
+        {{end}}
+        <div class="text-center">
+          <div class="opacity-50 text-xs mb-1">Total</div>
+          <div class="text-lg font-bold">{{.Total}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Severity breakdown -->
+{{if .Total}}
+<div class="card bg-base-200 border border-base-300 shadow mb-6">
+  <div class="card-body py-4 px-6">
+    <h2 class="font-semibold text-sm mb-3 opacity-70">Severity Breakdown</h2>
+    <div class="space-y-2">
+      {{$total := .Total}}
+      {{range $sev, $label := (printf "%s" "")}}{{end}}
+
+      {{$crit := index .BySeverity "critical"}}
+      {{$high := index .BySeverity "high"}}
+      {{$med  := index .BySeverity "medium"}}
+      {{$low  := index .BySeverity "low"}}
+      {{$info := index .BySeverity "info"}}
+
+      <div class="flex items-center gap-3">
+        <span class="badge badge-error badge-sm w-20 justify-center">Critical</span>
+        <progress class="progress progress-error flex-1 h-2" value="{{pct $crit $total}}" max="100"></progress>
+        <span class="text-xs w-6 text-right">{{$crit}}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="badge badge-warning badge-sm w-20 justify-center">High</span>
+        <progress class="progress progress-warning flex-1 h-2" value="{{pct $high $total}}" max="100"></progress>
+        <span class="text-xs w-6 text-right">{{$high}}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="badge badge-info badge-sm w-20 justify-center">Medium</span>
+        <progress class="progress progress-info flex-1 h-2" value="{{pct $med $total}}" max="100"></progress>
+        <span class="text-xs w-6 text-right">{{$med}}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="badge badge-success badge-sm w-20 justify-center">Low</span>
+        <progress class="progress progress-success flex-1 h-2" value="{{pct $low $total}}" max="100"></progress>
+        <span class="text-xs w-6 text-right">{{$low}}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="badge badge-ghost badge-sm w-20 justify-center">Info</span>
+        <progress class="progress flex-1 h-2" value="{{pct $info $total}}" max="100"></progress>
+        <span class="text-xs w-6 text-right">{{$info}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}
+
+<!-- Filter tabs -->
+<div class="flex gap-1 mb-4 flex-wrap">
+  <a href="/jobs/{{.Job.ID}}" class="btn btn-sm {{if eq .Filter ""}}btn-primary{{else}}btn-ghost{{end}}">All ({{.Total}})</a>
+  <a href="/jobs/{{.Job.ID}}?status=open" class="btn btn-sm {{if eq .Filter "open"}}btn-error{{else}}btn-ghost{{end}}">Open</a>
+  <a href="/jobs/{{.Job.ID}}?status=remediated" class="btn btn-sm {{if eq .Filter "remediated"}}btn-success{{else}}btn-ghost{{end}}">Remediated</a>
+  <a href="/jobs/{{.Job.ID}}?status=accepted" class="btn btn-sm {{if eq .Filter "accepted"}}btn-info{{else}}btn-ghost{{end}}">Accepted</a>
+  <a href="/jobs/{{.Job.ID}}?status=false_positive" class="btn btn-sm {{if eq .Filter "false_positive"}}btn-ghost btn-active{{else}}btn-ghost{{end}}">False Positive</a>
+</div>
+
+<!-- Findings table -->
+{{if .Rows}}
+<div class="overflow-x-auto rounded-box border border-base-300">
+  <table class="table table-sm w-full">
+    <thead class="bg-base-200">
+      <tr>
+        <th class="w-24">Severity</th>
+        <th>Finding</th>
+        <th class="w-28">Category</th>
+        <th class="w-28">Scanner</th>
+        <th class="w-32">Status</th>
+        <th class="w-16"></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{$jobID := .Job.ID}}
+      {{range .Rows}}
+      {{template "finding_row" .}}
+      <tr id="detail-{{.ID}}">
+        <td colspan="6" class="p-0 bg-base-300"></td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{else}}
+<div class="text-center py-12 opacity-40">
+  <p>No findings match the current filter.</p>
+</div>
+{{end}}
+
+{{end}}

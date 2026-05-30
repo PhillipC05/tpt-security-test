@@ -1,0 +1,49 @@
+id: cc9.2-api-exposure
+
+info:
+  name: Exposed API Documentation (Swagger / GraphQL Introspection)
+  author: tpt-security
+  severity: medium
+  description: Detects publicly accessible API documentation and introspection endpoints that expose the full API surface to unauthenticated users — a vendor/third-party risk concern.
+  tags: api,swagger,graphql,introspection,cc9.2
+  compliance:
+    - SOC2: CC9.2
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/swagger-ui.html"
+      - "{{BaseURL}}/swagger-ui/"
+      - "{{BaseURL}}/api-docs"
+      - "{{BaseURL}}/v2/api-docs"
+      - "{{BaseURL}}/v3/api-docs"
+      - "{{BaseURL}}/openapi.json"
+      - "{{BaseURL}}/openapi.yaml"
+      - "{{BaseURL}}/swagger.json"
+      - "{{BaseURL}}/swagger.yaml"
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "swagger"
+          - "openapi"
+        condition: or
+        name: swagger-ui
+
+  - method: POST
+    path:
+      - "{{BaseURL}}/graphql"
+      - "{{BaseURL}}/api/graphql"
+      - "{{BaseURL}}/query"
+    body: '{"query":"{__schema{types{name}}}"}'
+    headers:
+      Content-Type: "application/json"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"__schema"'
+          - '"types"'
+        condition: and
+        name: graphql-introspection

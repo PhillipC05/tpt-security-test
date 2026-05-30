@@ -1,0 +1,48 @@
+id: iso27001-a.8.24-cryptography
+
+info:
+  name: ISO 27001 A.8.24 - Use of Cryptography
+  author: tpt-security
+  severity: high
+  description: |
+    Checks for weak or missing cryptographic controls required by ISO 27001:2022
+    Annex A control A.8.24. Detects missing HSTS, weak cipher indicators, and
+    insecure cookie configurations.
+  tags: iso27001,a.8.24,cryptography,tls,cookies
+  metadata:
+    iso27001-control: A.8.24
+    iso27001-control-name: Use of cryptography
+    framework: iso27001
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: header
+        negative: true
+        words:
+          - "Strict-Transport-Security"
+        name: missing-hsts
+
+      - type: regex
+        part: header
+        regex:
+          - "Set-Cookie:.*(?!Secure)"
+        name: insecure-cookie-no-secure-flag
+
+      - type: regex
+        part: header
+        regex:
+          - "Set-Cookie:.*(?!HttpOnly)"
+        name: insecure-cookie-no-httponly-flag
+
+      - type: word
+        part: header
+        negative: true
+        words:
+          - "Content-Security-Policy"
+        name: missing-csp

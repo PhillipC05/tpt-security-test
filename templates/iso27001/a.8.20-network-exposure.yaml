@@ -1,0 +1,50 @@
+id: a.8.20-network-exposure
+
+info:
+  name: Exposed Internal Services (MongoDB / Redis / Elasticsearch)
+  author: tpt-security
+  severity: critical
+  description: Detects unauthenticated access to database and cache services that should never be reachable from the internet. Directly violates network security and segregation controls.
+  tags: mongodb,redis,elasticsearch,network-exposure,a.8.20
+  compliance:
+    - ISO27001: A.8.20
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}:9200/"
+      - "{{BaseURL}}:9200/_cat/indices"
+      - "{{BaseURL}}:9200/_cluster/health"
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"cluster_name"'
+          - '"tagline" : "You Know, for Search"'
+        condition: or
+        name: elasticsearch-open
+
+  - method: GET
+    path:
+      - "{{BaseURL}}:28017/"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "mongod"
+          - "MongoDB"
+        condition: or
+        name: mongodb-http-open
+
+network:
+  - inputs:
+      - data: "PING\r\n"
+    host:
+      - "{{Hostname}}:6379"
+    read-size: 64
+    matchers:
+      - type: word
+        words:
+          - "+PONG"
+        name: redis-no-auth

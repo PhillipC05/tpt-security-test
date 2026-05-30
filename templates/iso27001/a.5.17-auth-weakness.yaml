@@ -1,0 +1,49 @@
+id: a.5.17-auth-weakness
+
+info:
+  name: Authentication Weakness (Default Credentials / HTTP Basic Auth)
+  author: tpt-security
+  severity: high
+  description: Detects HTTP Basic Authentication prompts and common default credential pairs. Unauthenticated access with default credentials directly violates authentication information controls.
+  tags: auth,default-creds,basic-auth,a.5.17
+  compliance:
+    - ISO27001: A.5.17
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/admin"
+      - "{{BaseURL}}/administrator"
+      - "{{BaseURL}}/wp-admin"
+      - "{{BaseURL}}/manager"
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "WWW-Authenticate: Basic"
+        name: http-basic-auth-prompt
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/admin"
+      - "{{BaseURL}}/manager/html"
+    headers:
+      Authorization: "Basic YWRtaW46YWRtaW4="   # admin:admin
+    matchers:
+      - type: status
+        status:
+          - 200
+          - 301
+          - 302
+        name: default-creds-admin-admin
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/admin"
+    headers:
+      Authorization: "Basic YWRtaW46cGFzc3dvcmQ="  # admin:password
+    matchers:
+      - type: status
+        status:
+          - 200
+        name: default-creds-admin-password

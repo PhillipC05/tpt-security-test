@@ -1,0 +1,25 @@
+{{define "finding_row"}}
+<tr id="row-{{.ID}}" class="hover:bg-base-200 cursor-default">
+  <td>
+    <span class="badge badge-sm {{severityBadge .Severity}}">{{upper (sevStr .Severity)}}</span>
+  </td>
+  <td class="max-w-xs">
+    <span class="text-sm font-medium">{{.Title}}</span>
+    {{if .AffectedAsset}}
+    <div class="text-xs opacity-50 truncate font-mono mt-0.5">{{.AffectedAsset}}</div>
+    {{end}}
+  </td>
+  <td><span class="text-xs opacity-60 font-mono">{{.Category}}</span></td>
+  <td><span class="text-xs opacity-60">{{.Scanner}}</span></td>
+  <td>
+    <span class="badge badge-sm {{statusBadge .Status}}">{{statusStr .Status}}</span>
+  </td>
+  <td>
+    <button
+      hx-get="/jobs/{{.JobID}}/findings/{{.ID}}"
+      hx-target="#detail-{{.ID}} td"
+      hx-swap="innerHTML"
+      class="btn btn-xs btn-ghost opacity-60 hover:opacity-100">▾</button>
+  </td>
+</tr>
+{{end}}

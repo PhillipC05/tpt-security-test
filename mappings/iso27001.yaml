@@ -1,0 +1,284 @@
+# ISO 27001:2022 Annex A — control mapping rules
+# Each entry maps a finding category + severity combination to one or more Annex A controls.
+# This file is MIT licensed and community-maintainable.
+
+- category: network
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.20
+      name: Networks security
+      relevance: direct
+    - id: A.8.21
+      name: Security of network services
+      relevance: direct
+    - id: A.8.22
+      name: Segregation of networks
+      relevance: supporting
+
+- category: network
+  severity: [medium]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.20
+      name: Networks security
+      relevance: supporting
+
+- category: network
+  severity: [low, info]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+
+- category: web
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.9
+      name: Configuration management
+      relevance: supporting
+    - id: A.8.25
+      name: Secure development life cycle
+      relevance: supporting
+    - id: A.8.29
+      name: Security testing in development and acceptance
+      relevance: direct
+
+- category: web
+  severity: [medium]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+    - id: A.8.29
+      name: Security testing in development and acceptance
+      relevance: supporting
+
+- category: api
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.5.17
+      name: Authentication information
+      relevance: direct
+    - id: A.5.18
+      name: Access rights
+      relevance: direct
+    - id: A.8.29
+      name: Security testing in development and acceptance
+      relevance: direct
+
+- category: api
+  severity: [medium, low]
+  controls:
+    - id: A.5.18
+      name: Access rights
+      relevance: supporting
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+
+- category: config
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.9
+      name: Configuration management
+      relevance: direct
+    - id: A.5.15
+      name: Access control
+      relevance: supporting
+    - id: A.8.19
+      name: Installation of software on operational systems
+      relevance: supporting
+
+- category: config
+  severity: [medium]
+  controls:
+    - id: A.8.9
+      name: Configuration management
+      relevance: direct
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+
+- category: crypto
+  severity: [critical, high]
+  controls:
+    - id: A.8.24
+      name: Use of cryptography
+      relevance: direct
+    - id: A.8.20
+      name: Networks security
+      relevance: supporting
+    - id: A.5.14
+      name: Information transfer
+      relevance: supporting
+
+- category: crypto
+  severity: [medium, low]
+  controls:
+    - id: A.8.24
+      name: Use of cryptography
+      relevance: supporting
+
+- category: infrastructure
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.9
+      name: Configuration management
+      relevance: direct
+    - id: A.8.20
+      name: Networks security
+      relevance: direct
+    - id: A.5.15
+      name: Access control
+      relevance: supporting
+
+- category: infrastructure
+  severity: [medium]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.9
+      name: Configuration management
+      relevance: supporting
+
+- category: kubernetes
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.9
+      name: Configuration management
+      relevance: direct
+    - id: A.5.15
+      name: Access control
+      relevance: direct
+    - id: A.8.20
+      name: Networks security
+      relevance: supporting
+
+- category: kubernetes
+  severity: [medium]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+    - id: A.5.15
+      name: Access control
+      relevance: supporting
+
+- category: email
+  severity: [critical, high]
+  controls:
+    - id: A.8.20
+      name: Networks security
+      relevance: direct
+    - id: A.8.21
+      name: Security of network services
+      relevance: direct
+    - id: A.5.14
+      name: Information transfer
+      relevance: supporting
+
+- category: email
+  severity: [medium, low]
+  controls:
+    - id: A.8.20
+      name: Networks security
+      relevance: supporting
+    - id: A.8.21
+      name: Security of network services
+      relevance: supporting
+
+- category: secrets
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.5.17
+      name: Authentication information
+      relevance: direct
+    - id: A.5.15
+      name: Access control
+      relevance: supporting
+
+- category: secrets
+  severity: [medium, low]
+  controls:
+    - id: A.5.17
+      name: Authentication information
+      relevance: supporting
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+
+- category: dependency
+  severity: [critical, high]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.9
+      name: Configuration management
+      relevance: supporting
+    - id: A.8.19
+      name: Installation of software on operational systems
+      relevance: direct
+
+- category: dependency
+  severity: [medium, low]
+  controls:
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: direct
+    - id: A.8.19
+      name: Installation of software on operational systems
+      relevance: supporting
+
+- category: ai_governance
+  severity: [critical, high]
+  controls:
+    - id: A.5.23
+      name: Information security for use of cloud services
+      relevance: direct
+    - id: A.5.15
+      name: Access control
+      relevance: direct
+    - id: A.5.17
+      name: Authentication information
+      relevance: direct
+    - id: A.8.16
+      name: Monitoring activities
+      relevance: direct
+
+- category: ai_governance
+  severity: [medium, low]
+  controls:
+    - id: A.5.23
+      name: Information security for use of cloud services
+      relevance: supporting
+    - id: A.8.8
+      name: Management of technical vulnerabilities
+      relevance: supporting
+    - id: A.5.18
+      name: Access rights
+      relevance: supporting

@@ -1,0 +1,51 @@
+id: soc2-cc6.7-crypto-transmission
+
+info:
+  name: SOC 2 CC6.7 - Cryptographic Transmission Controls
+  author: tpt-security
+  severity: high
+  description: |
+    Checks for weak TLS configuration, missing HSTS, and insecure transport
+    settings required by SOC 2 CC6.7 (data transmission restricted to authorised
+    users via secure channels).
+  tags: soc2,cc6.7,tls,crypto,hsts
+  metadata:
+    soc2-control: CC6.7
+    soc2-control-name: Transmission of data restricted to authorised users
+    framework: soc2
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: header
+        negative: true
+        words:
+          - "Strict-Transport-Security"
+        name: missing-hsts
+
+      - type: word
+        part: header
+        negative: true
+        words:
+          - "X-Content-Type-Options"
+        name: missing-x-content-type-options
+
+      - type: word
+        part: header
+        negative: true
+        words:
+          - "X-Frame-Options"
+          - "frame-ancestors"
+        name: missing-clickjacking-protection
+
+      - type: word
+        part: header
+        negative: true
+        words:
+          - "Content-Security-Policy"
+        name: missing-csp

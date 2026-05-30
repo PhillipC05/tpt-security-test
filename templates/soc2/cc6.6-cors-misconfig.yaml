@@ -1,0 +1,32 @@
+id: cc6.6-cors-misconfig
+
+info:
+  name: CORS Misconfiguration (Wildcard or Reflective)
+  author: tpt-security
+  severity: medium
+  description: Detects CORS responses that allow any origin (wildcard) or blindly reflect the request Origin header, which enables cross-origin data theft.
+  tags: cors,misconfig,cc6.6
+  compliance:
+    - SOC2: CC6.6
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/"
+      - "{{BaseURL}}/api/v1/"
+      - "{{BaseURL}}/"
+    headers:
+      Origin: "https://evil.tpt-test.internal"
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "Access-Control-Allow-Origin: *"
+        name: wildcard-cors
+
+      - type: word
+        part: header
+        words:
+          - "Access-Control-Allow-Origin: https://evil.tpt-test.internal"
+        name: reflective-cors

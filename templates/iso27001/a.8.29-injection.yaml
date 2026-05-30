@@ -1,0 +1,44 @@
+id: a.8.29-injection
+
+info:
+  name: SQL Injection and SSTI Indicators
+  author: tpt-security
+  severity: high
+  description: Detects basic SQL injection error responses and Server-Side Template Injection (SSTI) indicators in query parameters, signalling missing security testing in the development pipeline.
+  tags: sqli,ssti,injection,a.8.29
+  compliance:
+    - ISO27001: A.8.29
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/?id=1'"
+      - "{{BaseURL}}/search?q=1'"
+      - "{{BaseURL}}/user?id=1'"
+      - "{{BaseURL}}/product?id=1'"
+    matchers-condition: or
+    matchers:
+      - type: regex
+        part: body
+        regex:
+          - "(?i)(sql syntax|mysql_fetch|ORA-[0-9]{5}|PostgreSQL.*ERROR|sqlite.*error|SQLSTATE|Unclosed quotation mark|syntax error.*SQL)"
+        name: sql-error-response
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/?name={{7*7}}"
+      - "{{BaseURL}}/search?q={{7*7}}"
+      - "{{BaseURL}}/?input=#{7*7}"
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "49"
+        name: ssti-multiplication-result
+
+      - type: regex
+        part: body
+        regex:
+          - "(?i)(template render error|jinja2|freemarker|velocity error|Smarty)"
+        name: ssti-template-error

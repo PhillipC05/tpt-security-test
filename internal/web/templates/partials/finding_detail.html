@@ -1,0 +1,50 @@
+{{define "finding_detail"}}
+<div class="p-5 space-y-4 text-sm border-t border-base-content/10">
+
+  <!-- Evidence -->
+  <div>
+    <h3 class="font-semibold text-xs uppercase tracking-wider opacity-50 mb-2">Evidence</h3>
+    <pre class="bg-base-200 rounded-lg p-3 text-xs font-mono overflow-x-auto whitespace-pre-wrap leading-relaxed border border-base-300">{{.Evidence}}</pre>
+  </div>
+
+  {{if .Remediation}}
+  <!-- Remediation -->
+  <div>
+    <h3 class="font-semibold text-xs uppercase tracking-wider opacity-50 mb-2">Remediation</h3>
+    <p class="text-sm leading-relaxed opacity-80">{{.Remediation}}</p>
+  </div>
+  {{end}}
+
+  {{if .Controls}}
+  <!-- Controls -->
+  <div>
+    <h3 class="font-semibold text-xs uppercase tracking-wider opacity-50 mb-2">Control Mappings</h3>
+    <div class="flex flex-wrap gap-1.5">
+      {{range .Controls}}
+      <div class="tooltip" data-tip="{{.ControlName}} ({{.Relevance}})">
+        <span class="badge badge-sm badge-outline font-mono">{{upper .Framework}} {{.ControlID}}</span>
+      </div>
+      {{end}}
+    </div>
+  </div>
+  {{end}}
+
+  <!-- Status update -->
+  <div class="flex items-center gap-3 pt-1 border-t border-base-content/10">
+    <span class="text-xs uppercase tracking-wider opacity-50 font-semibold">Update Status</span>
+    <select
+      name="status"
+      hx-patch="/jobs/{{.JobID}}/findings/{{.ID}}/status"
+      hx-target="#row-{{.ID}}"
+      hx-swap="outerHTML"
+      hx-trigger="change"
+      class="select select-sm select-bordered w-44">
+      <option value="open" {{selected .Status "open"}}>Open</option>
+      <option value="remediated" {{selected .Status "remediated"}}>Remediated</option>
+      <option value="accepted" {{selected .Status "accepted"}}>Accepted</option>
+      <option value="false_positive" {{selected .Status "false_positive"}}>False Positive</option>
+    </select>
+  </div>
+
+</div>
+{{end}}
